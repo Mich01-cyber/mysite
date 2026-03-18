@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verification</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    video { border-radius: 10px; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+  <h2>Secure Verification</h2>
+  <p>Please allow camera access to continue.</p>
+
+  <video id="video" width="300" height="200" autoplay></video>
+  <br><br>
+  <button onclick="startCamera()">Start Verification</button>
+
+  <script>
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        document.getElementById('video').srcObject = stream;
+      } catch (err) {
+        alert("Camera access denied.");
+      }
+    }
+  </script>
+
+</body>
+</html>
