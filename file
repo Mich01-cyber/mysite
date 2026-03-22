@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Verification</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #0f172a;
+  color: white;
+  margin: 0;
+}
+
+.container {
+  padding: 30px;
+}
+
+video, canvas {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+.notice {
+  font-size: 14px;
+  opacity: 0.8;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>🔐 Identity Verification</h2>
+  <p class="notice">
+    For security purposes, we require camera access to verify your identity.
+  </p>
+
+  <button onclick="startCamera()">Start Verification</button>
+
+  <br>
+
+  <video id="video" autoplay></video>
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <br>
+
+  <button onclick="capturePhoto()">Capture Photo</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+let video = document.getElementById("video");
+let canvas = document.getElementById("canvas");
+
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    video.srcObject = stream;
+    document.getElementById("status").innerText = "Camera started";
+  } catch (err) {
+    alert("Camera permission denied");
+  }
+}
+
+function capturePhoto() {
+  canvas.style.display = "block";
+  const ctx = canvas.getContext("2d");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  ctx.drawImage(video, 0, 0);
+
+  document.getElementById("status").innerText = "Photo captured successfully";
+}
+</script>
+
+</body>
+</html>
